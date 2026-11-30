@@ -108,11 +108,14 @@ order-only change. Check the sheet's printed filter summary before printing.
 Use the browser's Print command. The checkboxes are spaces on the printed sheet,
 not saved review approvals.
 
-The Download CSV link on that page opens `/export.csv`.
+The Download CSV link on that page opens `/export.csv`. The **Disposal log**
+page has its own Download link, `/log.csv`, with every retirement record (product
+name, date, reason and method, newest first), under the same formula precautions.
 
 | Output | Included | Not included |
 | --- | --- | --- |
 | CSV | All active records, attachment yes/no fields and current flags | Retired records, actual photos and PDFs |
+| Log CSV | All retirement records | Active records, attachment files |
 | Print sheet / Print this view | All active records through the navigation link; matching active records through Print this view, with current flags | Retired records, file contents, a saved history of checks |
 | Offline backup ZIP | Database and referenced attachment files | An online service or an automatic backup schedule |
 

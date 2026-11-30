@@ -113,6 +113,16 @@ def items_csv(items):
     return ("\ufeff" + buf.getvalue()).encode("utf-8")
 
 
+def retirements_csv(rows):
+    buf = io.StringIO()
+    w = csv.writer(buf, lineterminator="\r\n")
+    w.writerow(["id", "item_id", "name", "retired_on", "reason", "method"])
+    for r in rows:
+        w.writerow([r["id"], r["item_id"], csv_cell(r["name"]), r["retired_on"],
+                    csv_cell(r["reason"]), csv_cell(r["method"])])
+    return ("\ufeff" + buf.getvalue()).encode("utf-8")
+
+
 def review_sheet(items, q="", only_flagged=False, sort="", location=""):
     import datetime
     rows = "".join(
@@ -501,7 +511,13 @@ def make_handler(data_dir, allowed_hosts=()):
                     rows = db.retirement_log(con)
                     body = "".join("<div class=card><b>%s</b> - %s<br>%s<br>%s</div>" % (
                         e(r["name"]), e(r["retired_on"]), e(r["reason"]), e(r["method"])) for r in rows)
-                    self.send(200, page("Disposal log", body or "<p>Nothing retired yet.</p>"))
+                    self.send(200, page("Disposal log",
+                                        "<p><a href='/log.csv'>Download the disposal log (CSV)</a></p>"
+                                        + (body or "<p>Nothing retired yet.</p>")))
+                elif path == "/log.csv":
+                    self.send(200, retirements_csv(db.retirement_log(con)), "text/csv; charset=utf-8",
+                              extra=[("Content-Disposition",
+                                      "attachment; filename=chemical-cabinet-disposal-log.csv")])
                 elif path.startswith("/files/"):
                     name = path[len("/files/"):]
                     if not SAFE_NAME.match(name):
