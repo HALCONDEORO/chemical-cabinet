@@ -18,7 +18,9 @@ def tree(path):
     for root, _, names in os.walk(path):
         for n in names:
             p = os.path.join(root, n)
-            out[p] = (os.path.getsize(p), os.path.getmtime(p), hashlib.sha256(open(p, "rb").read()).hexdigest())
+            with open(p, "rb") as f:
+                digest = hashlib.sha256(f.read()).hexdigest()
+            out[p] = (os.path.getsize(p), os.path.getmtime(p), digest)
     return out
 
 
@@ -80,7 +82,8 @@ class OddPathAndUnreadableTest(unittest.TestCase):
             db.add_item(con, "Demo", photo=ref)
         con.close()
         for n in files:
-            open(os.path.join(d, "files", n), "wb").write(b"1")
+            with open(os.path.join(d, "files", n), "wb") as f:
+                f.write(b"1")
         return d
 
     def test_special_characters_in_the_folder_name(self):
@@ -122,7 +125,8 @@ class LateUploadTest(unittest.TestCase):
 
             def scandir_then_upload(path):
                 entries = list(real(path))  # the listing is taken first (empty)
-                open(os.path.join(path, late), "wb").write(b"1")
+                with open(os.path.join(path, late), "wb") as f:
+                    f.write(b"1")
                 c = db.connect(os.path.join(d, "cabinet.sqlite3"))
                 db.add_item(c, "Demo", photo=late)
                 c.close()
