@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Disposal log: `/log.csv` downloads every retirement record (name, date, reason and method, newest first) as a UTF-8 CSV with the same formula precautions as the inventory export, linked from the Disposal log page. It is a report, not an importable backup.
+
 - Uploads: `python -m chemical_cabinet.orphans --data /absolute/path` lists uploaded files that no product refers to, and referenced files that are missing. It is read-only (nothing is deleted or moved) and reports files younger than an hour as recent, not as orphans, because an upload may still be waiting for its database row. Simultaneous edits of the same product can leave unreferenced uploads; they only use disk space.
 - Search: typing without accents now finds accented text (`lejia` finds `Lejía`). Case and accent marks are ignored in the name, location and notes; the order of results and the exact location filter do not change.
 

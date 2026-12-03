@@ -14,6 +14,10 @@ User-entered text can begin with characters a spreadsheet treats as formulas. Th
 
 This deliberately changes those CSV values, including legitimate text such as a negative quantity. Other ordinary text, accents, quotes and internal line breaks are preserved. Spreadsheet behaviour varies: import untrusted columns as text and do not enable external links or content. The prefix is a precaution, not a guarantee that every spreadsheet will treat every input safely. Saving the file again from a spreadsheet can change its contents and protection.
 
+## Disposal log export
+
+The **Disposal log** page links to `/log.csv`, a UTF-8 CSV of every retirement record, newest first. The columns are `id`, `item_id`, `name`, `retired_on`, `reason` and `method`. Product names, reasons and methods get the same formula prefix as the inventory export, and the same spreadsheet reading advice applies. The file is a report of what was withdrawn; it does not include attachment files and cannot be imported back.
+
 ## What this export does not preserve
 
 CSV is a convenient inventory report, **not a restorable backup**. It excludes retired products, retirement records, creation dates and attachment files. A leading apostrophe in an exported cell may have been original text or a protective prefix, so do not strip apostrophes automatically to reconstruct source data. Use the documented backup workflow when you need a recoverable copy, including photos and safety data sheets.
